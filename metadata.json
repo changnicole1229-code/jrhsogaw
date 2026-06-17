@@ -1,0 +1,6 @@
+{
+  "name": "貓咪寵物認養系統",
+  "description": "具有使用者註冊與登入功能，並與 Firestore 資料庫高度整合的貓咪寵物認養網頁，包含貓咪資訊卡片、Sidebar 篩選、聯絡我們與填寫儲存留言板。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

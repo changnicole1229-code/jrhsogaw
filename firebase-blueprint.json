@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "GuestbookMessage": {
+      "title": "GuestbookMessage",
+      "description": "Messages submitted by users on the guestbook or feedback channel.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the message"
+        },
+        "name": {
+          "type": "string",
+          "description": "Username or name of submitter"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of submitter"
+        },
+        "content": {
+          "type": "string",
+          "description": "Message or text content"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp when the message was created"
+        }
+      },
+      "required": ["name", "content", "createdAt"]
+    },
+    "AdoptionInquiry": {
+      "title": "AdoptionInquiry",
+      "description": "Inquiries submitted by users who want to adopt a cat.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique ID of the inquiry"
+        },
+        "catId": {
+          "type": "string",
+          "description": "ID of the cat"
+        },
+        "catName": {
+          "type": "string",
+          "description": "Name of the cat"
+        },
+        "userName": {
+          "type": "string",
+          "description": "Name of the applicant"
+        },
+        "userEmail": {
+          "type": "string",
+          "description": "Email of the applicant"
+        },
+        "userPhone": {
+          "type": "string",
+          "description": "Phone number of the applicant"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for wanting to adopt"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the inquiry",
+          "enum": ["待審核", "已核准", "已婉拒"]
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of creation"
+        }
+      },
+      "required": ["catId", "catName", "userName", "userEmail", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/messages/{messageId}": {
+      "schema": "GuestbookMessage",
+      "description": "Collection of messages or feedback submitted on the web page."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": "AdoptionInquiry",
+      "description": "Inquiries submitted for cat adoptions."
+    }
+  }
+}
